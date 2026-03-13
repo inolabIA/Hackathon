@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feuille de Route Équipe - INNOVIA 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cgi-red: #E31837;
+      --cgi-red-dark: #C4122E;
+      --cgi-red-light: #FF3E5B;
+      --cgi-blue: #003D7A;
+      --cgi-blue-dark: #002952;
+      --cgi-blue-light: #0052A3;
+      --cgi-gray-dark: #333333;
+      --cgi-gray-medium: #666666;
+      --cgi-gray-light: #CCCCCC;
+      --cgi-gray-ultralight: #F5F5F5;
+      --cgi-white: #FFFFFF;
+      --cgi-orange: #FF6B35;
+      --cgi-teal: #00B4D8;
+      --cgi-green: #38B000;
+      --cgi-purple: #7209B7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: var(--cgi-gray-ultralight);
+      min-height: 100vh;
+      color: var(--cgi-gray-dark);
+      padding: 32px 16px;
+      line-height: 1.6;
+    }
+
+    .phase-card {
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid var(--cgi-gray-light);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .phase-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 16px rgba(227, 24, 55, 0.15);
+      border-color: var(--cgi-red);
+    }
+
+    .phase-card.break {
+      cursor: default;
+    }
+
+    .phase-card.break:hover {
+      transform: none;
+    }
+
+    .task-item {
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tool-badge {
+      transition: transform 0.15s;
+    }
+
+    .tool-badge:hover {
+      transform: scale(1.08);
+    }
+
+    .milestone-bar {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--cgi-gray-ultralight);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--cgi-gray-light);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--cgi-gray-medium);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .glow {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(227, 24, 55, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--cgi-red), var(--cgi-red-dark));
+      color: var(--cgi-white);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      padding: 6px 16px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      font-family: 'Segoe UI', sans-serif;
+      box-shadow: 0 2px 4px rgba(227, 24, 55, 0.3);
+    }
+
+    .title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 5vw, 40px);
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--cgi-gray-dark);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      color: var(--cgi-gray-dark);
+      font-size: 14px;
+      margin: 0 0 4px;
+      letter-spacing: 0.02em;
+      font-weight: 500;
+    }
+
+    .meta {
+      color: var(--cgi-gray-medium);
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .criteria {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .criteria-pill {
+      background: var(--cgi-white);
+      border: 2px solid var(--cgi-blue);
+      color: var(--cgi-blue);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .timeline {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 28px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--cgi-red), var(--cgi-blue), var(--cgi-gray-medium));
+      opacity: 0.5;
+      border-radius: 2px;
+    }
+
+    .phase-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+
+    .phase-row.break {
+      margin-bottom: 12px;
+    }
+
+    .dot-container {
+      width: 56px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 14px;
+    }
+
+    .dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      z-index: 1;
+      position: relative;
+    }
+
+    .card {
+      flex: 1;
+      border-radius: 8px;
+      padding: 20px 24px;
+      background: var(--cgi-white);
+    }
+
+    .card.break {
+      padding: 14px 18px;
+      background: var(--cgi-gray-ultralight);
+      border-color: var(--cgi-gray-light);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-header-content {
+      flex: 1;
+    }
+
+    .card-time-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .time-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .tool-badge {
+      font-size: 9px;
+      padding: 2px 7px;
+      border-radius: 10px;
+      border: 1px solid;
+      letter-spacing: 0.05em;
+    }
+
+    .card-title {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--cgi-gray-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .card-title.break {
+      font-size: 14px;
+      color: var(--cgi-gray-medium);
+    }
+
+    .arrow {
+      color: var(--cgi-gray-medium);
+      font-size: 16px;
+      margin-top: 2px;
+      transition: transform 0.2s;
+    }
+
+    .arrow.open {
+      transform: rotate(180deg);
+    }
+
+    .break-task {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--cgi-gray-medium);
+    }
+
+    .milestone-preview {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--cgi-red);
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 600;
+    }
+
+    .expanded-content {
+      margin-top: 16px;
+    }
+
+    .tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .role-badge {
+      flex-shrink: 0;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid;
+      letter-spacing: 0.06em;
+      margin-top: 1px;
+    }
+
+    .task-text {
+      font-size: 14px;
+      color: var(--cgi-gray-dark);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .task-checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--cgi-gray-light);
+      border-radius: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      background: var(--cgi-white);
+    }
+
+    .task-checkbox:hover {
+      border-color: var(--cgi-red);
+      background: rgba(227, 24, 55, 0.05);
+    }
+
+    .task-checkbox.checked {
+      background: var(--cgi-red);
+      border-color: var(--cgi-red);
+    }
+
+    .task-checkbox.checked::after {
+      content: '✓';
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .task-row.completed .task-text {
+      text-decoration: line-through;
+      opacity: 0.6;
+      color: var(--cgi-gray-medium);
+    }
+
+    .progress-header {
+      background: var(--cgi-white);
+      border: 2px solid var(--cgi-red);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(227, 24, 55, 0.1);
+    }
+
+    .progress-title {
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--cgi-red);
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .progress-bar-container {
+      background: var(--cgi-gray-ultralight);
+      height: 28px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--cgi-gray-light);
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--cgi-red), var(--cgi-red-dark));
+      height: 100%;
+      transition: width 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cgi-white);
+      font-weight: 700;
+      font-size: 13px;
+      min-width: 28px;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--cgi-gray-medium);
+    }
+
+    .tool-details {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      background: rgba(0, 61, 122, 0.05);
+      border: 1px solid var(--cgi-blue-light);
+    }
+
+    .tool-details-title {
+      font-size: 11px;
+      color: var(--cgi-blue);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .tool-details-text {
+      font-size: 13px;
+      color: var(--cgi-gray-dark);
+    }
+
+    .milestone {
+      margin-top: 16px;
+      padding: 10px 16px;
+      border-radius: 6px;
+      background: rgba(227, 24, 55, 0.08);
+      border: 2px solid var(--cgi-red);
+      font-size: 13px;
+      color: var(--cgi-red);
+      font-weight: 700;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .video-structure {
+      max-width: 780px;
+      margin: 40px auto 0;
+      padding: 28px;
+      border-radius: 12px;
+      background: var(--cgi-white);
+      border: 2px solid var(--cgi-red);
+      box-shadow: 0 4px 12px rgba(227, 24, 55, 0.1);
+    }
+
+    .video-title {
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--cgi-red);
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+      border-bottom: 3px solid var(--cgi-red);
+      padding-bottom: 10px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .video-section {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid;
+    }
+
+    .video-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .video-section-time {
+      font-size: 12px;
+      color: var(--cgi-gray-medium);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .video-section-tip {
+      font-size: 12px;
+      color: var(--cgi-gray-dark);
+    }
+
+    .video-section-tool {
+      margin-top: 6px;
+      font-size: 9px;
+      padding: 1px 7px;
+      border-radius: 10px;
+      display: inline-block;
+      border: 1px solid;
+    }
+
+    .legend {
+      max-width: 780px;
+      margin: 20px auto 0;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      border: 1px solid;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 11px;
+      color: var(--cgi-gray-medium);
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="glow"></div>
+      <div class="badge">INNOVIA — 14 MARS 2026</div>
+      <h1 class="title">Feuille de Route Équipe</h1>
+      <p class="subtitle">Next‑Best‑Interaction — Satisfaction & Rétention Client en Assurance</p>
+      <p class="meta">Livrable : vidéo 2 min · Claude · ElevenLabs · Hedra · Kling · Udio</p>
+
+      <div class="criteria">
+        <span class="criteria-pill">Innovation /20</span>
+        <span class="criteria-pill">Pertinence /20</span>
+        <span class="criteria-pill">Faisabilité /20</span>
+        <span class="criteria-pill">Impact /20</span>
+        <span class="criteria-pill">Présentation /20</span>
+      </div>
+    </div>
+
+    <!-- Progress Tracker -->
+    <div class="progress-header" style="max-width: 780px; margin: 0 auto 32px;">
+      <div class="progress-title">PROGRESSION DE L'ÉQUIPE</div>
+      <div class="progress-bar-container">
+        <div id="progress-fill" class="progress-bar-fill" style="width: 0%;">
+          <span id="progress-text">0%</span>
+        </div>
+      </div>
+      <div class="progress-stats">
+        <span id="progress-stats">0 / 0 tâches complétées</span>
+        <span style="color: var(--cgi-red); font-weight: 600; cursor: pointer;" onclick="if(confirm('Réinitialiser toutes les tâches?')) { localStorage.clear(); location.reload(); }">Réinitialiser</span>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      <div class="timeline-line"></div>
+      <div id="roadmap-container"></div>
+    </div>
+
+    <!-- Video Structure -->
+    <div class="video-structure">
+      <div class="video-title">STRUCTURE VIDÉO 2 MIN</div>
+      <div class="video-grid">
+        <div class="video-section" style="background: rgba(227, 24, 55, 0.05); border-color: #E31837;">
+          <div class="video-section-label" style="color: #E31837;">INTRO / LOGO</div>
+          <div class="video-section-time">0:00 – 0:15</div>
+          <div class="video-section-tip">Avatar + identité visuelle</div>
+          <div class="video-section-tool" style="background: rgba(227, 24, 55, 0.1); color: #E31837; border-color: rgba(227, 24, 55, 0.3);">Hedra</div>
+        </div>
+        <div class="video-section" style="background: rgba(0, 61, 122, 0.05); border-color: #003D7A;">
+          <div class="video-section-label" style="color: #003D7A;">PITCH DE VENTE</div>
+          <div class="video-section-time">0:15 – 0:55</div>
+          <div class="video-section-tip">Problème → Solution NBI</div>
+          <div class="video-section-tool" style="background: rgba(8, 145, 178, 0.1); color: #0891b2; border-color: rgba(8, 145, 178, 0.3);">ElevenLabs</div>
+        </div>
+        <div class="video-section" style="background: rgba(0, 61, 122, 0.05); border-color: #003D7A;">
+          <div class="video-section-label" style="color: #003D7A;">DÉMO TECHNIQUE</div>
+          <div class="video-section-time">0:55 – 1:40</div>
+          <div class="video-section-tip">Prototype en action</div>
+          <div class="video-section-tool" style="background: rgba(0, 61, 122, 0.1); color: #003D7A; border-color: rgba(0, 61, 122, 0.3);">Kling</div>
+        </div>
+        <div class="video-section" style="background: rgba(102, 102, 102, 0.05); border-color: #666666;">
+          <div class="video-section-label" style="color: #666666;">CLÔTURE</div>
+          <div class="video-section-time">1:40 – 2:00</div>
+          <div class="video-section-tip">Impact + CTA fort</div>
+          <div class="video-section-tool" style="background: rgba(102, 102, 102, 0.1); color: #666666; border-color: rgba(102, 102, 102, 0.3);">Udio</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <span class="legend-item" style="background: rgba(0, 61, 122, 0.1); color: #003D7A; border-color: #003D7A; font-weight: 600;">Profil Affaires</span>
+      <span class="legend-item" style="background: rgba(102, 102, 102, 0.1); color: #666666; border-color: #666666; font-weight: 600;">Profil TI</span>
+      <span class="legend-item" style="background: rgba(227, 24, 55, 0.1); color: #E31837; border-color: #E31837; font-weight: 600;">Toute l'équipe</span>
+      <span style="font-size: 12px; color: var(--cgi-gray-medium); font-weight: 500;">— Cliquez sur chaque phase pour voir le détail</span>
+    </div>
+
+    <div class="footer">INNOVIA · CGI INC. · HÔTEL ROYAL WILLIAM · QUÉBEC</div>
+  </div>
+
+  <script>
+    const roadmapData = [
+      {
+        time: "7h45 – 8h30",
+        phase: "ACCUEIL & LANCEMENT",
+        type: "event",
+        color: "#666666",
+        icon: "",
+        tasks: [
+          { role: "Tous", text: "Réseautage, inscription, petit-déjeuner" },
+          { role: "Tous", text: "Écoute attentive du défi NBI — noter les mots-clés" },
+          { role: "Affaires", text: "Préparer 3 hypothèses d'irritants clients (auto, habitation, vie)" },
+          { role: "TI", text: "Configurer environnement : Claude, ElevenLabs, Hedra, Udio" },
+        ],
+        milestone: null,
+        tools: [],
+      },
+      {
+        time: "8h30 – 10h00",
+        phase: "IDÉATION — Comprendre & Cadrer",
+        type: "work",
+        color: "#E31837",
+        icon: "",
+        tasks: [
+          { role: "Affaires", text: "Cartographier le parcours client : 5 moments critiques (soumission, modification, réclamation, renouvellement, sinistre)" },
+          { role: "Affaires", text: "Définir 2 personas cibles + leurs irritants prioritaires" },
+          { role: "TI", text: "Identifier les signaux de détection d'insatisfaction (données comportementales, textuelles)" },
+          { role: "Tous", text: "Voter sur 1 scénario NBI fort à démontrer en démo" },
+          { role: "TI", text: "Esquisser l'architecture IA (détection → décision → interaction)" },
+        ],
+        milestone: "✅ Décision du scénario principal prise avant 10h00",
+        tools: ["Claude"],
+        toolDetails: "Utiliser Claude pour générer des personas, brainstorm d'interactions, et valider la logique NBI",
+      },
+      {
+        time: "10h00 – 12h00",
+        phase: "IDÉATION — Concevoir & Scénariser",
+        type: "work",
+        color: "#003D7A",
+        icon: "",
+        tasks: [
+          { role: "Affaires", text: "Rédiger le script vidéo complet (4 sections : intro, pitch, démo, clôture)" },
+          { role: "TI", text: "Développer le prototype / maquette de la solution NBI" },
+          { role: "TI", text: "Générer la musique de fond avec Udio (ton : professionnel, dynamique)" },
+          { role: "Affaires", text: "Préparer le storyboard de la vidéo (images clés, timing par section)" },
+          { role: "Tous", text: "Review croisée : affaires valide la faisabilité tech, TI valide la logique métier" },
+        ],
+        milestone: "✅ Script vidéo finalisé + prototype fonctionnel avant 12h00",
+        tools: ["Claude", "Udio"],
+        toolDetails: "Claude : rédaction du script & slides | Udio : génération de la trame sonore",
+      },
+      {
+        time: "12h00 – 13h00",
+        phase: "DÎNER — Pause Stratégique",
+        type: "break",
+        color: "#666666",
+        icon: "",
+        tasks: [
+          { role: "Tous", text: "Recharge et décompression — quitter l'écran 30 min" },
+          { role: "Affaires", text: "Relire le script à voix haute, ajuster le timing" },
+          { role: "TI", text: "Identifier les 2 risques techniques majeurs de l'après-midi" },
+        ],
+        milestone: null,
+        tools: [],
+      },
+      {
+        time: "13h00 – 14h30",
+        phase: "DÉVELOPPEMENT — Prototype & Assets",
+        type: "work",
+        color: "#E31837",
+        icon: "",
+        tasks: [
+          { role: "TI", text: "Finaliser le prototype technique démontrable (dashboard NBI, flux de décision IA)" },
+          { role: "Affaires", text: "Enregistrer la voix off avec ElevenLabs (voix professionnelle, ton assuré)" },
+          { role: "Affaires", text: "Créer l'avatar présentateur avec Hedra (vidéo animée 30-45 sec par section)" },
+          { role: "TI", text: "Préparer les captures d'écran / screen recording de la démo technique" },
+        ],
+        milestone: "✅ Voix off enregistrée + démo technique capturable avant 14h30",
+        tools: ["ElevenLabs", "Hedra", "Claude"],
+        toolDetails: "ElevenLabs : voix off du pitch | Hedra : avatar animé | Claude : affiner les messages clés",
+      },
+      {
+        time: "14h30 – 15h45",
+        phase: "PRODUCTION — Montage Vidéo",
+        type: "work",
+        color: "#003D7A",
+        icon: "",
+        tasks: [
+          { role: "TI", text: "Assembler les 4 sections dans Kling : intro (15s), pitch (40s), démo (45s), clôture (20s)" },
+          { role: "Affaires", text: "Ajouter logo, transitions, sous-titres dans Kling" },
+          { role: "TI", text: "Mixer la musique Udio en fond (volume -20dB sous la voix)" },
+          { role: "Affaires", text: "Vérification du timing : vidéo ≤ 2 minutes" },
+          { role: "Tous", text: "Visionnage collectif — feedback rapide et corrections mineures" },
+        ],
+        milestone: "✅ Vidéo V1 exportée avant 15h45",
+        tools: ["Kling", "Udio", "Hedra"],
+        toolDetails: "Kling : montage final | Udio : mixage audio | Hedra : insertion avatar",
+      },
+      {
+        time: "15h00 – 15h15",
+        phase: "PAUSE CAFÉ",
+        type: "break",
+        color: "#666666",
+        icon: "",
+        tasks: [
+          { role: "Tous", text: "Rafraîchissements — décompresser avant la ligne droite finale" },
+        ],
+        milestone: null,
+        tools: [],
+      },
+      {
+        time: "15h45 – 16h00",
+        phase: "CORRECTIONS VIDÉO",
+        type: "work",
+        color: "#E31837",
+        icon: "",
+        tasks: [
+          { role: "TI", text: "Corriger les 3 retours max identifiés en V1" },
+          { role: "Affaires", text: "Valider le message final — cohérence avec les 5 critères du jury" },
+          { role: "Tous", text: "Export vidéo V2 finale — format MP4, vérifier la lecture" },
+        ],
+        milestone: "🏁 VIDÉO FINALE LIVRÉE À 16h00",
+        tools: ["Kling"],
+        toolDetails: "Kling : export final MP4",
+      },
+      {
+        time: "16h00 – 17h00",
+        phase: "PRÉSENTATION LIVE — Finalisation",
+        type: "present",
+        color: "#003D7A",
+        icon: "",
+        tasks: [
+          { role: "Tous", text: "Structurer la présentation live (7 min) : problème → solution → démo → impact → prochaines étapes" },
+          { role: "Affaires", text: "Préparer les réponses aux Q&R probables du jury" },
+          { role: "TI", text: "Tester la diffusion de la vidéo sur le poste de présentation" },
+          { role: "Tous", text: "2 répétitions à voix haute — respecter 7 min exactement" },
+        ],
+        milestone: "✅ Équipe prête à présenter à 17h00",
+        tools: [],
+        toolDetails: "",
+      },
+    ];
+
+    const roleColors = {
+      Affaires: { bg: "rgba(0, 61, 122, 0.08)", text: "#003D7A", border: "#003D7A" },
+      TI: { bg: "rgba(102, 102, 102, 0.08)", text: "#666666", border: "#666666" },
+      Tous: { bg: "rgba(227, 24, 55, 0.08)", text: "#E31837", border: "#E31837" },
+    };
+
+    const toolColors = {
+      Claude: "#E31837",
+      ElevenLabs: "#003D7A",
+      Hedra: "#E31837",
+      Kling: "#003D7A",
+      Udio: "#666666",
+    };
+
+    let expandedIndex = null;
+
+    // Checkbox state management
+    function getTaskId(phaseIndex, taskIndex) {
+      return `task-${phaseIndex}-${taskIndex}`;
+    }
+
+    function isTaskChecked(taskId) {
+      return localStorage.getItem(taskId) === 'true';
+    }
+
+    function toggleTask(taskId, checkbox, taskRow) {
+      const isChecked = !isTaskChecked(taskId);
+      localStorage.setItem(taskId, isChecked);
+      checkbox.classList.toggle('checked', isChecked);
+      taskRow.classList.toggle('completed', isChecked);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let totalTasks = 0;
+      let completedTasks = 0;
+
+      roadmapData.forEach((phase, phaseIndex) => {
+        phase.tasks.forEach((task, taskIndex) => {
+          totalTasks++;
+          if (isTaskChecked(getTaskId(phaseIndex, taskIndex))) {
+            completedTasks++;
+          }
+        });
+      });
+
+      const percentage = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+      const progressFill = document.getElementById('progress-fill');
+      const progressText = document.getElementById('progress-text');
+      const progressStats = document.getElementById('progress-stats');
+
+      if (progressFill) {
+        progressFill.style.width = percentage + '%';
+        progressText.textContent = percentage + '%';
+        progressStats.textContent = `${completedTasks} / ${totalTasks} tâches complétées`;
+      }
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmap-container');
+      container.innerHTML = '';
+
+      roadmapData.forEach((phase, i) => {
+        const isOpen = expandedIndex === i;
+        const isBreak = phase.type === "break";
+
+        const phaseRow = document.createElement('div');
+        phaseRow.className = `phase-row ${isBreak ? 'break' : ''}`;
+
+        // Dot container
+        const dotContainer = document.createElement('div');
+        dotContainer.className = 'dot-container';
+        
+        const dot = document.createElement('div');
+        dot.className = 'dot';
+        dot.style.background = isBreak ? "var(--cgi-gray-ultralight)" : `${phase.color}15`;
+        dot.style.border = `3px solid ${phase.color}`;
+        dot.style.boxShadow = isBreak ? "none" : `0 0 20px ${phase.color}40`;
+        dot.textContent = phase.icon;
+        
+        dotContainer.appendChild(dot);
+
+        // Card
+        const card = document.createElement('div');
+        card.className = `phase-card card ${isBreak ? 'break' : ''}`;
+        card.style.borderLeft = `4px solid ${phase.color}`;
+
+        if (!isBreak) {
+          card.onclick = () => togglePhase(i);
+        }
+
+        // Card header
+        const cardHeader = document.createElement('div');
+        cardHeader.className = 'card-header';
+
+        const cardHeaderContent = document.createElement('div');
+        cardHeaderContent.className = 'card-header-content';
+
+        const timeTools = document.createElement('div');
+        timeTools.className = 'card-time-tools';
+
+        const timeBadge = document.createElement('span');
+        timeBadge.className = 'time-badge';
+        timeBadge.style.color = phase.color;
+        timeBadge.style.background = `${phase.color}15`;
+        timeBadge.style.fontWeight = '600';
+        timeBadge.textContent = phase.time;
+        timeTools.appendChild(timeBadge);
+
+        phase.tools.forEach(tool => {
+          const toolBadge = document.createElement('span');
+          toolBadge.className = 'tool-badge';
+          toolBadge.style.background = `${toolColors[tool]}15`;
+          toolBadge.style.color = toolColors[tool];
+          toolBadge.style.borderColor = `${toolColors[tool]}60`;
+          toolBadge.style.fontWeight = '600';
+          toolBadge.textContent = tool;
+          timeTools.appendChild(toolBadge);
+        });
+
+        cardHeaderContent.appendChild(timeTools);
+
+        const title = document.createElement('h3');
+        title.className = `card-title ${isBreak ? 'break' : ''}`;
+        title.textContent = phase.phase;
+        cardHeaderContent.appendChild(title);
+
+        cardHeader.appendChild(cardHeaderContent);
+
+        if (!isBreak) {
+          const arrow = document.createElement('span');
+          arrow.className = `arrow ${isOpen ? 'open' : ''}`;
+          arrow.textContent = '▾';
+          cardHeader.appendChild(arrow);
+        }
+
+        card.appendChild(cardHeader);
+
+        // Break task inline
+        if (isBreak && phase.tasks.length > 0) {
+          const breakTask = document.createElement('p');
+          breakTask.className = 'break-task';
+          breakTask.textContent = phase.tasks[0].text;
+          card.appendChild(breakTask);
+        }
+
+        // Milestone preview
+        if (!isBreak && phase.milestone && !isOpen) {
+          const milestonePreview = document.createElement('div');
+          milestonePreview.className = 'milestone-preview';
+          milestonePreview.textContent = phase.milestone;
+          card.appendChild(milestonePreview);
+        }
+
+        // Expanded content
+        if (isOpen) {
+          const expandedContent = document.createElement('div');
+          expandedContent.className = 'expanded-content';
+
+          // Tasks
+          const tasks = document.createElement('div');
+          tasks.className = 'tasks';
+
+          phase.tasks.forEach((task, taskIndex) => {
+            const taskRow = document.createElement('div');
+            taskRow.className = 'task-row task-item';
+
+            const taskId = getTaskId(i, taskIndex);
+            const isChecked = isTaskChecked(taskId);
+            if (isChecked) {
+              taskRow.classList.add('completed');
+            }
+
+            // Checkbox
+            const checkbox = document.createElement('div');
+            checkbox.className = 'task-checkbox';
+            if (isChecked) {
+              checkbox.classList.add('checked');
+            }
+            checkbox.onclick = (e) => {
+              e.stopPropagation();
+              toggleTask(taskId, checkbox, taskRow);
+            };
+
+            const roleBadge = document.createElement('span');
+            roleBadge.className = 'role-badge';
+            const rc = roleColors[task.role];
+            roleBadge.style.background = rc.bg;
+            roleBadge.style.color = rc.text;
+            roleBadge.style.borderColor = rc.border;
+            roleBadge.textContent = task.role;
+
+            const taskText = document.createElement('span');
+            taskText.className = 'task-text';
+            taskText.textContent = task.text;
+
+            taskRow.appendChild(checkbox);
+            taskRow.appendChild(roleBadge);
+            taskRow.appendChild(taskText);
+            tasks.appendChild(taskRow);
+          });
+
+          expandedContent.appendChild(tasks);
+
+          // Tool details
+          if (phase.toolDetails) {
+            const toolDetails = document.createElement('div');
+            toolDetails.className = 'tool-details';
+
+            const toolDetailsTitle = document.createElement('div');
+            toolDetailsTitle.className = 'tool-details-title';
+            toolDetailsTitle.textContent = 'OUTILS';
+            toolDetails.appendChild(toolDetailsTitle);
+
+            const toolDetailsText = document.createElement('div');
+            toolDetailsText.className = 'tool-details-text';
+            toolDetailsText.textContent = phase.toolDetails;
+            toolDetails.appendChild(toolDetailsText);
+
+            expandedContent.appendChild(toolDetails);
+          }
+
+          // Milestone
+          if (phase.milestone) {
+            const milestone = document.createElement('div');
+            milestone.className = 'milestone milestone-bar';
+            milestone.textContent = phase.milestone;
+            expandedContent.appendChild(milestone);
+          }
+
+          card.appendChild(expandedContent);
+        }
+
+        phaseRow.appendChild(dotContainer);
+        phaseRow.appendChild(card);
+        container.appendChild(phaseRow);
+      });
+    }
+
+    function togglePhase(index) {
+      expandedIndex = expandedIndex === index ? null : index;
+      renderRoadmap();
+    }
+
+    // Initial render
+    renderRoadmap();
+    updateProgress();
+  </script>
+</body>
+</html>
